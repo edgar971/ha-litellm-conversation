@@ -14,7 +14,10 @@ import voluptuous as vol
 from custom_components.litellm_conversation import config_flow
 from custom_components.litellm_conversation.config_flow import LiteLLMConfigFlow
 from custom_components.litellm_conversation.const import CONF_BASE_URL, DOMAIN
-from custom_components.litellm_conversation.schemas import _build_decision_schema
+from custom_components.litellm_conversation.schemas import (
+    _build_conversation_schema,
+    _build_decision_schema,
+)
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -234,6 +237,40 @@ async def test_schemas_model_options_placeholder_on_empty() -> None:
         {"value": "b", "label": "b"},
     ]
     assert _model_options([], fallback="whisper-1")[0]["value"] == "whisper-1"
+
+
+# ---------------------------------------------------------------------------
+# Conversation subentry: HA LLM APIs
+# ---------------------------------------------------------------------------
+
+LLM_APIS = [
+    {"value": "assist", "label": "Assist"},
+    {"value": "mcp-kitchen", "label": "Kitchen MCP"},
+]
+
+
+def _llm_api_marker(defaults: dict) -> tuple[vol.Schema, vol.Marker]:
+    schema = _build_conversation_schema(["gpt-4o-mini"], LLM_APIS, defaults, "C")
+    return schema, next(key for key in schema.schema if key == "llm_hass_api")
+
+
+def test_conversation_schema_allows_several_llm_apis() -> None:
+    """Assist and an MCP server's API can be given to the agent together."""
+    schema, marker = _llm_api_marker({})
+    assert schema.schema[marker].config["multiple"] is True
+    assert marker.default() == []
+    data = schema({"llm_hass_api": ["assist", "mcp-kitchen"]})
+    assert data["llm_hass_api"] == ["assist", "mcp-kitchen"]
+
+
+@pytest.mark.parametrize(
+    ("saved", "expected"),
+    [("", []), ("assist", ["assist"]), (["assist", "mcp-kitchen"], ["assist", "mcp-kitchen"])],
+)
+def test_conversation_schema_prefills_saved_llm_apis(saved, expected) -> None:
+    """Subentries saved as a single id (or "" for no control) still prefill."""
+    _, marker = _llm_api_marker({"llm_hass_api": saved})
+    assert marker.default() == expected
 
 
 # ---------------------------------------------------------------------------

@@ -133,11 +133,11 @@ def _build_conversation_schema(
             vol.Optional(CONF_GUARDRAILS, default=defaults.get(CONF_GUARDRAILS, "")): str,
             vol.Optional(
                 CONF_LLM_HASS_API,
-                default=defaults.get(CONF_LLM_HASS_API, ""),
+                default=_llm_api_ids(defaults.get(CONF_LLM_HASS_API)),
             ): SelectSelector(
                 SelectSelectorConfig(
                     options=llm_apis,
-                    mode=SelectSelectorMode.DROPDOWN,
+                    multiple=True,
                 )
             ),
         }
@@ -246,10 +246,21 @@ def _build_decision_schema(
 
 
 def _llm_api_options(hass) -> list[SelectOptionDict]:
-    """Return LLM API selector options with a 'No control' default."""
-    return [SelectOptionDict(value="", label="No control")] + [
-        SelectOptionDict(value=api.id, label=api.name) for api in llm.async_get_apis(hass)
-    ]
+    """Return LLM API selector options (none selected means no control)."""
+    return [SelectOptionDict(value=api.id, label=api.name) for api in llm.async_get_apis(hass)]
+
+
+def _llm_api_ids(value: str | list[str] | None) -> list[str]:
+    """Return the selected LLM API ids as a list.
+
+    Subentries saved before the selector allowed several APIs hold a single
+    id string ("" meant no control).
+    """
+    if not value:
+        return []
+    if isinstance(value, str):
+        return [value]
+    return list(value)
 
 
 def _clean_conversation_data(data: dict[str, Any]) -> dict[str, Any]:

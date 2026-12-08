@@ -72,7 +72,7 @@
             "web_search": "Enable web search",
             "web_search_context_size": "Web search context size",
             "guardrails": "Guardrails",
-            "llm_hass_api": "Home Assistant LLM API",
+            "llm_hass_api": "Home Assistant LLM APIs",
             "name": "Name"
           },
           "data_description": {
@@ -81,7 +81,7 @@
             "web_search": "Allow the model to search the web (requires provider support via LiteLLM).",
             "web_search_context_size": "How much search context to retrieve when web search is enabled.",
             "guardrails": "Comma-separated LiteLLM guardrail names to apply to requests (e.g. 'pii-mask').",
-            "llm_hass_api": "Select a Home Assistant LLM API to allow the agent to control your home.",
+            "llm_hass_api": "Select the Home Assistant LLM APIs the agent may use to control your home (for example Assist plus an MCP server). Select none for no control.",
             "name": "A friendly name for this conversation agent."
           }
         },
@@ -97,7 +97,7 @@
             "web_search": "Enable web search",
             "web_search_context_size": "Web search context size",
             "guardrails": "Guardrails",
-            "llm_hass_api": "Home Assistant LLM API",
+            "llm_hass_api": "Home Assistant LLM APIs",
             "name": "Name"
           },
           "data_description": {
@@ -106,7 +106,7 @@
             "web_search": "Allow the model to search the web (requires provider support via LiteLLM).",
             "web_search_context_size": "How much search context to retrieve when web search is enabled.",
             "guardrails": "Comma-separated LiteLLM guardrail names to apply to requests (e.g. 'pii-mask').",
-            "llm_hass_api": "Select a Home Assistant LLM API to allow the agent to control your home."
+            "llm_hass_api": "Select the Home Assistant LLM APIs the agent may use to control your home (for example Assist plus an MCP server). Select none for no control."
           }
         }
       },

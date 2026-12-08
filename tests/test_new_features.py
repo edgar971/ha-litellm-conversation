@@ -100,6 +100,17 @@ def test_clean_conversation_data_strips_new_fields() -> None:
     assert enabled["guardrails"] == "pii-mask"
 
 
+def test_clean_conversation_data_drops_empty_llm_apis() -> None:
+    """No LLM APIs selected is stored as no key (no control), not []."""
+    from custom_components.litellm_conversation.config_flow import (
+        _clean_conversation_data,
+    )
+
+    assert "llm_hass_api" not in _clean_conversation_data({"llm_hass_api": []})
+    kept = _clean_conversation_data({"llm_hass_api": ["assist", "mcp"]})
+    assert kept["llm_hass_api"] == ["assist", "mcp"]
+
+
 def test_subentry_types_registered() -> None:
     """STT and TTS subentry flows are registered."""
     from custom_components.litellm_conversation.config_flow import LiteLLMConfigFlow

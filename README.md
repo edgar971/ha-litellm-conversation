@@ -54,7 +54,7 @@ If you only need a basic conversation agent from a LiteLLM proxy, the built-in i
 Home Assistant's [MCP integration](https://www.home-assistant.io/integrations/mcp/) exposes tools from any MCP server (memory, web search, RAG, etc.) to conversation agents through the HA LLM API framework. This integration supports that out of the box:
 
 1. Set up the **Model Context Protocol** integration in HA and point it at your MCP server(s).
-2. In your LiteLLM conversation agent's options, select the MCP-provided API under **Home Assistant LLM API** (alongside or instead of the built-in Assist API).
+2. In your LiteLLM conversation agent's options, select the MCP-provided API under **Home Assistant LLM APIs** (alongside or instead of the built-in Assist API).
 3. The MCP server's tools are now available to your agent automatically — no extra configuration needed here.
 
 ---
@@ -160,7 +160,7 @@ Two subentries are created automatically:
 | **Temperature** | `1.0` | Sampling temperature (0–2) |
 | **Max Tokens** | `4096` | Maximum response tokens |
 | **Top P** | `1.0` | Nucleus sampling parameter |
-| **HA LLM API** | `No control` | Enable device control via HA's LLM API |
+| **HA LLM APIs** | none (no control) | HA LLM APIs the agent may use (several allowed, e.g. Assist + an MCP server) |
 
 #### AI Task (generate_data) Subentry
 
@@ -269,7 +269,7 @@ See the full list at [docs.litellm.ai/providers](https://docs.litellm.ai/docs/pr
 
 ### Tool calling not working
 
-- Make sure you selected an **HA LLM API** in the conversation subentry (not "No control")
+- Make sure you selected an **HA LLM API** in the conversation subentry (none selected means no control)
 - Check that the selected model supports function calling
 
 ### Debug logging
